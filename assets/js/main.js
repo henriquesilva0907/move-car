@@ -484,7 +484,8 @@
         requestAnimationFrame(function () {
           var y = window.scrollY;
           if (y < window.innerHeight * 1.2) {
-            heroImg.style.transform = 'translate3d(0,' + (y * 0.2).toFixed(1) + 'px,0) scale(1.06)';
+            // só a variável muda; a escala vem do CSS (varia entre desktop e celular)
+            heroImg.style.setProperty('--py', (y * 0.2).toFixed(1) + 'px');
           }
           ticking = false;
         });

@@ -58,24 +58,13 @@
     <section class="hero" id="inicio" aria-labelledby="hero-titulo">
       <div class="hero__media" aria-hidden="true">
 
-    <picture>
-        <!-- Imagem vertical para celular e tablet -->
-        <source
-            media="(max-width: 1024px)"
-            src="assets/img/Bmw 9,10.png"
-        >
-
-        <!-- Imagem horizontal para computador -->
-        <img
-            class="hero__img"
-            data-media
-            src="assets/img/Bmw Branca background.png"
-            alt=""
-            fetchpriority="high"
-        >
-    </picture>
-
-</div>
+        <picture>
+          <!-- Imagem vertical para celular e tablet (source usa srcset, não src) -->
+          <source media="(max-width: 1024px)" srcset="assets/img/hero-mobile.webp" type="image/webp">
+          <!-- Imagem horizontal para computador -->
+          <img class="hero__img" data-media src="assets/img/hero-desktop.webp" alt="" width="1672" height="941" fetchpriority="high">
+        </picture>
+      </div>
       <div class="hero__veil" aria-hidden="true"></div>
 
       <div class="container hero__content">
@@ -103,7 +92,7 @@
         <div class="sobre__media reveal">
           <div class="media">
             <span class="media__placeholder">Foto do estabelecimento e da equipe · em breve</span>
-            <img data-media src="assets/img/Sobre Nós.jpeg" alt="Espaço da MOVE CAR durante um atendimento" loading="lazy" decoding="async">
+            <img data-media src="assets/img/sobre.jpg" alt="Espaço da MOVE CAR durante um atendimento" loading="lazy" decoding="async">
           </div>
         </div>
 

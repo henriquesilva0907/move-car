@@ -10,8 +10,9 @@ são as dos cards de serviço, criadas para o site e identificadas como
 
 | Arquivo | Onde aparece | Proporção sugerida |
 |---|---|---|
-| `hero.jpg` | Primeira tela (fundo) | 16:9 ou maior, veículo à direita |
-| `sobre.jpg` | Seção Sobre (estabelecimento e equipe) | 4:5 |
+| `hero-desktop.webp` | Primeira tela no computador (acima de 1024 px) | 16:9 |
+| `hero-mobile.webp` | Primeira tela em celular e tablet (até 1024 px) | 9:16 |
+| `sobre.jpg` | Seção Sobre (estabelecimento e equipe) | 3:4 ou 4:5 |
 | `servico-lavagem.svg`, `servico-higienizacao.svg`, `servico-polimento.svg`, `servico-vitrificacao.svg` | Cards de serviço (**ilustrações**; podem ser trocadas por fotos reais) | 16:10 |
 | `comparativo-01-antes.jpg` / `comparativo-01-depois.jpg` | Galeria, antes e depois | 16:9, mesmo enquadramento |
 | `og-capa.jpg` | Pré-visualização em redes sociais | 1200 × 630 |
@@ -20,7 +21,7 @@ são as dos cards de serviço, criadas para o site e identificadas como
 
 - Formato JPG ou WebP. Largura de 1600 a 2000 px para o hero e 1200 a 1600 px nas demais.
 - Mantenha o mesmo enquadramento nos dois lados do comparativo antes/depois.
-- Mantenha os nomes exatos. Para adicionar novos trabalhos à galeria, use a lista
+- Use nomes sem espaços, vírgulas ou acentos. Mantenha os nomes exatos. Para adicionar novos trabalhos à galeria, use a lista
   `galeria` em `assets/js/config.js` e aponte para novos arquivos.
 - Comprima as imagens antes de publicar (o site não faz isso automaticamente).
 - Use apenas fotos da própria MOVE CAR, ou com autorização por escrito de quem as fez.
