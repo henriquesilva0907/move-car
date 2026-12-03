@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img"><title>Ilustração de higienização interna</title>
+<defs>
+  <radialGradient id="bg" cx="70%" cy="18%" r="95%"><stop offset="0" stop-color="#2b2c31"/><stop offset=".55" stop-color="#16171a"/><stop offset="1" stop-color="#0b0b0c"/></radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f8c81c" stop-opacity=".38"/><stop offset="1" stop-color="#f8c81c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4c53"/><stop offset=".45" stop-color="#2a2b30"/><stop offset="1" stop-color="#141518"/></linearGradient>
+  <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+<rect width="800" height="500" fill="url(#bg)"/>
+
+<path d="M0 300 Q200 235 400 245 Q620 235 800 295 L800 500 L0 500Z" fill="#16171a"/>
+<path d="M0 300 Q200 235 400 245 Q620 235 800 295" fill="none" stroke="#f8c81c" stroke-width="2.5" opacity=".9"/>
+<path d="M0 320 Q200 258 400 268 Q620 258 800 316" fill="none" stroke="#2c2d33" stroke-width="2"/>
+<ellipse cx="260" cy="330" rx="180" ry="150" fill="url(#glow)" opacity=".5"/>
+<circle cx="250" cy="340" r="132" fill="none" stroke="#25262b" stroke-width="30"/>
+<circle cx="250" cy="340" r="132" fill="none" stroke="#3a3c43" stroke-width="3"/>
+<path d="M118 340 A132 132 0 0 1 382 340" fill="none" stroke="#f8c81c" stroke-width="3" opacity=".9"/>
+<circle cx="250" cy="340" r="42" fill="#1b1c20" stroke="#3a3c43" stroke-width="3"/>
+<text x="250" y="347" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#f8c81c">MC</text>
+<path d="M130 345 L208 345 M292 345 L370 345 M250 382 L250 468" stroke="#25262b" stroke-width="24" stroke-linecap="round"/>
+<rect x="470" y="300" width="22" height="64" rx="4" fill="#0f1012" stroke="#34363c" stroke-width="2"/><rect x="504" y="300" width="22" height="64" rx="4" fill="#0f1012" stroke="#34363c" stroke-width="2"/><rect x="538" y="300" width="22" height="64" rx="4" fill="#0f1012" stroke="#34363c" stroke-width="2"/><rect x="572" y="300" width="22" height="64" rx="4" fill="#0f1012" stroke="#34363c" stroke-width="2"/><rect x="606" y="300" width="22" height="64" rx="4" fill="#0f1012" stroke="#34363c" stroke-width="2"/><rect x="470" y="380" width="160" height="12" rx="6" fill="#0f1012" stroke="#f8c81c" stroke-width="1.4" opacity=".8"/><rect x="665" y="300" width="80" height="50" rx="8" fill="#0d0e10" stroke="#34363c" stroke-width="2"/><path d="M675 335 L690 318 L704 330 L722 308" fill="none" stroke="#f8c81c" stroke-width="2.4"/><path d="M200 144 Q200 170 226 170 Q200 170 200 196 Q200 170 174 170 Q200 170 200 144Z" fill="#ffe47e" opacity="1"/><path d="M318 103 Q318 118 333 118 Q318 118 318 133 Q318 118 303 118 Q318 118 318 103Z" fill="#ffe47e" opacity="0.85"/><path d="M560 148 Q560 170 582 170 Q560 170 560 192 Q560 170 538 170 Q560 170 560 148Z" fill="#ffe47e" opacity="0.95"/><path d="M640 98 Q640 110 652 110 Q640 110 640 122 Q640 110 628 110 Q640 110 640 98Z" fill="#ffe47e" opacity="0.7"/><path d="M410 190 Q410 200 420 200 Q410 200 410 210 Q410 200 400 200 Q410 200 410 190Z" fill="#ffe47e" opacity="0.7"/></svg>
