@@ -602,7 +602,7 @@ html.menu-open body { overflow: hidden; }
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.6rem;
-  max-width: 1000px;
+  max-width: 720px;
 }
 .galeria__item { animation: aparecer 0.7s var(--ease) both; }
 @keyframes aparecer {
@@ -623,7 +623,7 @@ html.menu-open body { overflow: hidden; }
 /* comparativo antes/depois */
 .comparativo {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 896 / 794;
   overflow: hidden;
   border: 1px solid var(--linha);
   --pos: 50%;

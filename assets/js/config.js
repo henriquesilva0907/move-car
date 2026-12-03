@@ -126,7 +126,7 @@ window.MOVE_CAR = {
       titulo: "Antes e depois",
       antes: "assets/img/comparativo-01-antes.jpg",
       depois: "assets/img/comparativo-01-depois.jpg",
-      alt: "Comparativo de pintura antes e depois na MOVE CAR"
+      alt: "Roda traseira de moto antes e depois da limpeza detalhada na MOVE CAR"
     }
   ]
 };
