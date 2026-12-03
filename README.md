@@ -81,7 +81,7 @@ Cada card tem um controle deslizante para comparar e dois botões que ampliam a 
 
 ### Fotos dos serviços
 
-Os quatro cards de serviço usam **ilustrações** (`assets/img/servico-*.svg`), marcadas no site como "Imagem ilustrativa". Elas não são trabalhos reais da MOVE CAR. Para usar uma foto real, troque o caminho em `foto` e apague `ilustrativa: true` daquele serviço.
+Os quatro cards de serviço usam fotos **ilustrativas** (`assets/img/servico-*.webp`), marcadas no site como "Imagem ilustrativa". Não são trabalhos da MOVE CAR e, se vierem de banco de imagens, é preciso ter licença de uso. Para usar uma foto da própria MOVE CAR, troque o caminho em `foto` e apague `ilustrativa: true` daquele serviço. O campo `posicao` define qual parte da foto fica visível quando ela é cortada no card.
 
 ## 5. Formulário e integração com WhatsApp
 

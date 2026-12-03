@@ -68,10 +68,10 @@
 
   // Quadro de mídia: a legenda fica por trás; a imagem real cobre quando existir.
   // Se o arquivo não carregar, o listener global remove a imagem e a legenda permanece.
-  function mediaHtml(src, alt, legenda, classe, ilustrativa) {
+  function mediaHtml(src, alt, legenda, classe, ilustrativa, posicao) {
     return '<div class="media ' + (classe || '') + '">' +
       '<span class="media__placeholder">' + esc(legenda) + '</span>' +
-      (src ? '<img data-media src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">' : '') +
+      (src ? '<img data-media src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"' + (posicao ? ' style="object-position:' + esc(posicao) + '"' : '') + '>' : '') +
       (ilustrativa ? '<span class="media__selo">Imagem ilustrativa</span>' : '') +
       '</div>';
   }
@@ -89,7 +89,7 @@
     $('#servicos-grid').innerHTML = C.servicos.map(function (s, i) {
       return '<div class="servico reveal" style="--d:' + (i * 110) + 'ms">' +
         '<article class="card">' +
-          mediaHtml(s.foto, s.alt, 'Foto em breve', 'card__media', s.ilustrativa) +
+          mediaHtml(s.foto, s.alt, 'Foto em breve', 'card__media', s.ilustrativa, s.posicao) +
           '<div class="card__body">' +
             '<span class="card__num">0' + (i + 1) + '</span>' +
             '<h3 class="card__title">' + esc(s.nome) + '</h3>' +
