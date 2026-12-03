@@ -39,7 +39,6 @@ verdadeiros sem validação.
 - [ ] **WhatsApp:** enviar uma mensagem de teste para (11) 94124-1346 e confirmar que o número é da MOVE CAR.
 - [ ] **Endereço e ponto no mapa:** confirmar que Rua José Orlando de Macedo, 55 – Grajaú é o endereço correto e que o pino do Google Maps aponta para a MOVE CAR, e não para outro estabelecimento. Se o pino estiver errado, ajuste `mapa.consulta` em `config.js` ou gere outro endereço pelo próprio Google Maps.
 - [ ] **Horários:** substituir "A confirmar" em `horarios` (config.js).
-- [ ] **Número de veículos atendidos:** o site mostra **100**, conforme os dados fornecidos. Só use `sufixoAtendimentos: "+"` se a empresa confirmar que já ultrapassou 100.
 - [ ] **Fotos oficiais:** adicionar as imagens em `assets/img/` seguindo `LEIA-ME.md`. Sem elas, aparece o quadro "Foto em breve". Nenhuma imagem de terceiros foi usada.
 - [ ] **Trajetória da empresa:** o texto de "Sobre" é institucional e genérico. Complete com a história oficial quando ela for informada. Não há história de fundação inventada.
 - [ ] **Instagram:** preencher `empresa.instagram` (config.js). O link aparece no rodapé automaticamente.
@@ -53,34 +52,36 @@ Quase tudo está em **`assets/js/config.js`**:
 
 | Chave | O que controla |
 |---|---|
-| `empresa` | Nome, fundação, número de atendimentos, Instagram, endereço |
+| `empresa` | Nome, Instagram, endereço |
 | `whatsapp` | Número oficial e mensagem padrão dos botões |
 | `horarios` | Horários exibidos no rodapé |
 | `mapa.consulta` | Endereço usado pelo mapa e pelo "Como chegar" |
 | `seo` | Descrição para buscadores |
 | `servicos` | Os quatro serviços: nome, resumo, detalhe e foto |
 | `motivos` | Os cinco diferenciais da seção "Por que escolher" |
-| `categorias` | Filtros da galeria |
-| `galeria` | Cada trabalho: tipo `foto` ou `comparativo` (antes/depois) |
+| `galeria` | Cards de antes e depois (duas fotos com o mesmo enquadramento) |
 
 Após editar, basta recarregar a página. Não é necessário mexer no HTML ou no CSS
 para trocar textos, serviços ou fotos.
 
-### Adicionar um trabalho à galeria
+### Adicionar um antes e depois à galeria
 
-Copie um bloco de `galeria` em `config.js` e ajuste:
+A galeria mostra somente cards de antes e depois. Copie o bloco de `galeria` em `config.js` e troque os caminhos:
 
 ```js
 {
-  categoria: "pintura",          // um dos ids de "categorias"
-  tipo: "foto",
-  titulo: "Detalhe de pintura",
-  src: "assets/img/galeria-07.jpg",
-  alt: "Detalhe de pintura após serviço na MOVE CAR"
+  titulo: "Antes e depois",
+  antes: "assets/img/comparativo-02-antes.jpg",
+  depois: "assets/img/comparativo-02-depois.jpg",
+  alt: "Descrição do trabalho"
 }
 ```
 
-Para antes e depois, use `tipo: "comparativo"` com `antes` e `depois`.
+Cada card tem um controle deslizante para comparar e dois botões que ampliam a foto do antes ou do depois (na visualização ampliada, as setas alternam entre as duas).
+
+### Fotos dos serviços
+
+Os quatro cards de serviço usam **ilustrações** (`assets/img/servico-*.svg`), marcadas no site como "Imagem ilustrativa". Elas não são trabalhos reais da MOVE CAR. Para usar uma foto real, troque o caminho em `foto` e apague `ilustrativa: true` daquele serviço.
 
 ## 5. Formulário e integração com WhatsApp
 
@@ -96,8 +97,8 @@ Para antes e depois, use `tipo: "comparativo"` com `antes` e `depois`.
 
 ## 6. Experiência, desempenho e acessibilidade
 
-- **Movimento reduzido:** quando o sistema operacional pede menos movimento, as animações, o paralaxe e a contagem dos números são desligados. O conteúdo aparece direto.
-- **Animações leves:** revelação ao rolar, contadores, hover nos cards, brilho discreto nos botões e menu animado no celular.
+- **Movimento reduzido:** quando o sistema operacional pede menos movimento, as animações e o paralaxe são desligados. O conteúdo aparece direto.
+- **Animações leves:** revelação ao rolar, hover nos cards, brilho discreto nos botões e menu animado no celular.
 - **Acessibilidade:** HTML semântico, `lang="pt-BR"`, rótulos em todos os campos, foco visível, link para pular o menu, botões com `aria-expanded` e navegação por teclado na galeria (setas e Esc).
 - **Imagens:** carregamento preguiçoso (`loading="lazy"`). Imagens ausentes não quebram o layout.
 - **SEO:** título, descrição, Open Graph e dados estruturados (`AutomotiveBusiness`) gerados a partir do `config.js`.
@@ -110,12 +111,12 @@ Os testes abaixo foram feitos com Chrome headless, sem alcance à internet (font
 - Estrutura HTML: tags balanceadas e todos os `id` referenciados pelo JavaScript existem.
 - Renderização em desktop (1440 px) e celular (390 px): hero, sobre, números, serviços, galeria, diferenciais, agendamento, localização e rodapé.
 - Formulário: envio inválido bloqueia e mostra mensagens por campo; envio válido gera a mensagem correta com o número oficial.
-- Galeria: filtro por categoria funciona.
+- Galeria: o card de antes e depois renderiza, e a visualização ampliada alterna entre antes e depois.
 
 **Não testado neste ambiente:** fontes Michroma e Manrope (dependem do Google Fonts), mapa do Google Maps, abertura real do WhatsApp em aparelho e o comportamento em navegadores antigos. Teste esses itens antes de publicar.
 
 ## 8. Limitações conhecidas
 
-- Não há fotos oficiais no projeto. Os quadros mostram "Foto em breve" até que as imagens sejam adicionadas.
+- Não há fotos oficiais no projeto. O card de antes e depois mostra "foto em breve" até que as imagens sejam adicionadas.
 - O mapa usa o incorporado do Google Maps, sem chave de API. A marcação depende da busca pelo endereço.
 - O formulário não guarda dados em servidor. Ele só abre a conversa no WhatsApp. Para registrar solicitações, veja a arquitetura em `docs/`.

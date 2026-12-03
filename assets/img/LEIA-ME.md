@@ -2,7 +2,9 @@
 
 Esta pasta recebe as fotos oficiais da MOVE CAR. Enquanto um arquivo não existir,
 o site mostra um quadro neutro com a legenda "Foto em breve". Nenhuma imagem
-ilustrativa de terceiros é usada no lugar de trabalhos reais.
+de terceiros é usada no lugar de trabalhos reais. As únicas imagens ilustrativas
+são as dos cards de serviço, criadas para o site e identificadas como
+"Imagem ilustrativa".
 
 ## Arquivos esperados
 
@@ -10,11 +12,7 @@ ilustrativa de terceiros é usada no lugar de trabalhos reais.
 |---|---|---|
 | `hero.jpg` | Primeira tela (fundo) | 16:9 ou maior, veículo à direita |
 | `sobre.jpg` | Seção Sobre (estabelecimento e equipe) | 4:5 |
-| `servico-lavagem.jpg` | Card Lavagem detalhada | 16:10 |
-| `servico-higienizacao.jpg` | Card Higienização interna | 16:10 |
-| `servico-polimento.jpg` | Card Polimento | 16:10 |
-| `servico-vitrificacao.jpg` | Card Vitrificação | 16:10 |
-| `galeria-01.jpg` a `galeria-06.jpg` | Galeria (fotos simples) | 4:3 |
+| `servico-lavagem.svg`, `servico-higienizacao.svg`, `servico-polimento.svg`, `servico-vitrificacao.svg` | Cards de serviço (**ilustrações**; podem ser trocadas por fotos reais) | 16:10 |
 | `comparativo-01-antes.jpg` / `comparativo-01-depois.jpg` | Galeria, antes e depois | 16:9, mesmo enquadramento |
 | `og-capa.jpg` | Pré-visualização em redes sociais | 1200 × 630 |
 
