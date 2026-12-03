@@ -2,9 +2,9 @@
    MOVE CAR – comportamento do site
    --------------------------------------------------------------------------
    · Renderiza serviços, galeria, diferenciais e rodapé a partir de config.js
-   · Animações de entrada, contadores e paralaxe leve (desligados quando o
+   · Animações de entrada e paralaxe leve (desligados quando o
      sistema pede redução de movimento)
-   · Galeria com filtros, comparativo antes/depois e visualização ampliada
+   · Galeria de antes e depois com visualização ampliada
    · Formulário de agendamento: valida, monta a mensagem e abre o WhatsApp
    Nenhuma credencial é usada aqui. Este arquivo é público.
    ========================================================================== */
@@ -66,17 +66,13 @@
     return String(v || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim();
   }
 
-  function nomeCategoria(id) {
-    var c = C.categorias.filter(function (x) { return x.id === id; })[0];
-    return c ? c.nome : '';
-  }
-
   // Quadro de mídia: a legenda fica por trás; a imagem real cobre quando existir.
   // Se o arquivo não carregar, o listener global remove a imagem e a legenda permanece.
-  function mediaHtml(src, alt, legenda, classe) {
+  function mediaHtml(src, alt, legenda, classe, ilustrativa) {
     return '<div class="media ' + (classe || '') + '">' +
       '<span class="media__placeholder">' + esc(legenda) + '</span>' +
       (src ? '<img data-media src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">' : '') +
+      (ilustrativa ? '<span class="media__selo">Imagem ilustrativa</span>' : '') +
       '</div>';
   }
 
@@ -89,17 +85,11 @@
     $('#ano').textContent = new Date().getFullYear();
   }
 
-  function renderNumeros() {
-    $('#num-fundacao').setAttribute('data-count', C.empresa.fundacao);
-    $('#num-atendimentos').setAttribute('data-count', C.empresa.atendimentos);
-    $('#num-sufixo').textContent = C.empresa.sufixoAtendimentos || '';
-  }
-
   function renderServicos() {
     $('#servicos-grid').innerHTML = C.servicos.map(function (s, i) {
       return '<div class="servico reveal" style="--d:' + (i * 110) + 'ms">' +
         '<article class="card">' +
-          mediaHtml(s.foto, s.alt, 'Foto em breve', 'card__media') +
+          mediaHtml(s.foto, s.alt, 'Foto em breve', 'card__media', s.ilustrativa) +
           '<div class="card__body">' +
             '<span class="card__num">0' + (i + 1) + '</span>' +
             '<h3 class="card__title">' + esc(s.nome) + '</h3>' +
@@ -115,45 +105,30 @@
     }).join('');
   }
 
+  // Cada item da galeria é um card de antes e depois. O índice 2*i abre o "antes"
+  // e 2*i+1 abre o "depois" na visualização ampliada.
   function renderGaleria() {
-    var todos = [{ id: 'todos', nome: 'Todos' }].concat(C.categorias);
-    $('#filtros').innerHTML = todos.map(function (c, i) {
-      return '<button class="filtro" type="button" data-filtro="' + esc(c.id) + '" aria-pressed="' + (i === 0) + '">' + esc(c.nome) + '</button>';
-    }).join('');
-
     $('#galeria-grid').innerHTML = C.galeria.map(function (item, i) {
-      var delay = 'animation-delay:' + (i * 80) + 'ms';
-      var cat = nomeCategoria(item.categoria);
-
-      if (item.tipo === 'comparativo') {
-        return '<li class="galeria__item galeria__item--wide" data-cat="' + esc(item.categoria) + '" style="' + delay + '">' +
-          '<div class="comparativo" style="--pos:50%">' +
-            '<div class="media comparativo__depois">' +
-              '<span class="media__placeholder">Depois · foto em breve</span>' +
-              (item.depois ? '<img data-media src="' + esc(item.depois) + '" alt="' + esc(item.alt) + ' – depois" loading="lazy" decoding="async">' : '') +
-            '</div>' +
-            '<div class="media comparativo__antes">' +
-              '<span class="media__placeholder">Antes · foto em breve</span>' +
-              (item.antes ? '<img data-media src="' + esc(item.antes) + '" alt="' + esc(item.alt) + ' – antes" loading="lazy" decoding="async">' : '') +
-            '</div>' +
-            '<span class="tag tag--antes">Antes</span>' +
-            '<span class="tag tag--depois">Depois</span>' +
-            '<input class="comparativo__range" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois">' +
+      return '<li class="galeria__item" style="animation-delay:' + (i * 80) + 'ms">' +
+        '<div class="comparativo" style="--pos:50%">' +
+          '<div class="media comparativo__depois">' +
+            '<span class="media__placeholder">Depois · foto em breve</span>' +
+            (item.depois ? '<img data-media src="' + esc(item.depois) + '" alt="' + esc(item.alt) + ' – depois" loading="lazy" decoding="async">' : '') +
           '</div>' +
-          '<div class="galeria__caption">' +
-            '<span><span class="cat">' + esc(cat) + '</span></span>' +
-            '<button class="btn btn--ghost btn--sm" type="button" data-ampliar="' + i + '">Ampliar depois</button>' +
+          '<div class="media comparativo__antes">' +
+            '<span class="media__placeholder">Antes · foto em breve</span>' +
+            (item.antes ? '<img data-media src="' + esc(item.antes) + '" alt="' + esc(item.alt) + ' – antes" loading="lazy" decoding="async">' : '') +
           '</div>' +
-        '</li>';
-      }
-
-      return '<li class="galeria__item" data-cat="' + esc(item.categoria) + '" style="' + delay + '">' +
-        '<button class="galeria__btn" type="button" data-ampliar="' + i + '" aria-label="Ampliar: ' + esc(item.titulo) + '">' +
-          mediaHtml(item.src, item.alt, 'Foto em breve') +
-        '</button>' +
+          '<span class="tag tag--antes">Antes</span>' +
+          '<span class="tag tag--depois">Depois</span>' +
+          '<input class="comparativo__range" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois">' +
+        '</div>' +
         '<div class="galeria__caption">' +
-          '<span class="cat">' + esc(cat) + '</span>' +
           '<span>' + esc(item.titulo) + '</span>' +
+          '<span class="galeria__acoes">' +
+            '<button class="btn btn--ghost btn--sm" type="button" data-ampliar="' + (i * 2) + '">Ampliar antes</button>' +
+            '<button class="btn btn--ghost btn--sm" type="button" data-ampliar="' + (i * 2 + 1) + '">Ampliar depois</button>' +
+          '</span>' +
         '</div>' +
       '</li>';
     }).join('');
@@ -192,7 +167,6 @@
       name: C.empresa.nomeCompleto,
       description: C.seo.descricao,
       telephone: C.whatsapp.exibicao,
-      foundingDate: String(C.empresa.fundacao),
       address: {
         '@type': 'PostalAddress',
         streetAddress: END.logradouro,
@@ -294,18 +268,6 @@
   /* ---------- galeria ---------- */
 
   function configurarGaleria() {
-    // filtros por categoria
-    var filtros = $$('.filtro');
-    filtros.forEach(function (botao) {
-      botao.addEventListener('click', function () {
-        var f = botao.getAttribute('data-filtro');
-        filtros.forEach(function (b) { b.setAttribute('aria-pressed', String(b === botao)); });
-        $$('.galeria__item').forEach(function (li) {
-          li.hidden = !(f === 'todos' || li.getAttribute('data-cat') === f);
-        });
-      });
-    });
-
     // controle deslizante do comparativo antes/depois
     $$('.comparativo__range').forEach(function (r) {
       r.addEventListener('input', function () {
@@ -317,25 +279,25 @@
     var dlg = $('#lightbox');
     var img = $('#lightbox-img');
     var cap = $('#lightbox-cap');
-    var itens = C.galeria.map(function (it) {
-      var comp = it.tipo === 'comparativo';
-      return {
-        src: comp ? it.depois : it.src,
-        alt: it.alt,
-        legenda: comp ? 'Depois · ' + it.titulo : it.titulo
-      };
+    var itens = [];
+    C.galeria.forEach(function (it) {
+      itens.push({ src: it.antes, alt: it.alt + ' – antes', legenda: 'Antes · ' + it.titulo });
+      itens.push({ src: it.depois, alt: it.alt + ' – depois', legenda: 'Depois · ' + it.titulo });
     });
     var atual = 0;
 
     function mostrar(i) {
       atual = (i + itens.length) % itens.length;
       var it = itens[atual];
+      img.hidden = false;
       img.src = it.src;
       img.alt = it.alt;
       cap.textContent = it.legenda + '   ' + (atual + 1) + ' / ' + itens.length;
     }
 
+    // foto ainda não enviada: esconde a imagem quebrada e avisa na legenda
     img.addEventListener('error', function () {
+      img.hidden = true;
       cap.textContent += ' · foto ainda não disponível';
     });
 
@@ -493,22 +455,6 @@
 
   /* ---------- animações ---------- */
 
-  function contar(el) {
-    var alvo = Number(el.getAttribute('data-count'));
-    if (!isFinite(alvo)) return;
-    var duracao = 1700;
-    var inicio = null;
-    el.textContent = '0';
-
-    function passo(t) {
-      if (inicio === null) inicio = t;
-      var p = Math.min((t - inicio) / duracao, 1);
-      el.textContent = String(Math.round(alvo * (1 - Math.pow(1 - p, 4))));
-      if (p < 1) requestAnimationFrame(passo);
-    }
-    requestAnimationFrame(passo);
-  }
-
   function configurarAnimacoes() {
     var podeObservar = !reduceMotion && 'IntersectionObserver' in window;
 
@@ -526,19 +472,6 @@
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       reveals.forEach(function (el) { ioR.observe(el); });
-    }
-
-    // contadores animados (com reduced motion, o valor final já aparece)
-    if (podeObservar) {
-      var ioC = new IntersectionObserver(function (entradas, obs) {
-        entradas.forEach(function (en) {
-          if (en.isIntersecting) {
-            contar(en.target);
-            obs.unobserve(en.target);
-          }
-        });
-      }, { threshold: 0.6 });
-      $$('[data-count]').forEach(function (el) { ioC.observe(el); });
     }
 
     // paralaxe discreta da imagem do hero
@@ -584,7 +517,6 @@
 
   function init() {
     preencherDadosDaEmpresa();
-    renderNumeros();
     renderServicos();
     renderGaleria();
     renderMotivos();
