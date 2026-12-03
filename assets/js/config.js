@@ -45,45 +45,50 @@ window.MOVE_CAR = {
   },
 
   // Serviços oferecidos. "foto" aponta para a imagem do serviço.
-  // As imagens atuais são ILUSTRAÇÕES (não são trabalhos reais da MOVE CAR) e
+  // As imagens atuais são fotos ILUSTRATIVAS (não são trabalhos da MOVE CAR) e
   // aparecem com a etiqueta "Imagem ilustrativa" (ilustrativa: true).
-  // Ao trocar por uma foto real, apague a linha "ilustrativa: true".
+  // Ao trocar por uma foto da própria MOVE CAR, apague a linha "ilustrativa: true".
+  // "posicao" define o ponto de foco quando a foto é cortada no card (CSS object-position).
   servicos: [
     {
       id: "lavagem",
       nome: "Lavagem detalhada",
       resumo: "Limpeza externa cuidadosa, com atenção a cada superfície, vão e acabamento do veículo.",
       detalhe: "Um serviço pensado para ir além da lavagem rápida: cada área do veículo recebe a atenção necessária para deixar a carroceria limpa e bem cuidada.",
-      foto: "assets/img/servico-lavagem.svg",
+      foto: "assets/img/servico-lavagem.webp",
+      posicao: "40% 50%",
       ilustrativa: true,
-      alt: "Lavagem detalhada de veículo na MOVE CAR"
+      alt: "Limpeza detalhada de grade dianteira com pincel e espuma"
     },
     {
       id: "higienizacao",
       nome: "Higienização interna",
       resumo: "Limpeza e cuidado com os componentes internos, do painel aos bancos e revestimentos.",
       detalhe: "Atenção às superfícies do interior do veículo, para devolver a sensação de limpeza e conservação no dia a dia.",
-      foto: "assets/img/servico-higienizacao.svg",
+      foto: "assets/img/servico-higienizacao.webp",
+      posicao: "50% 45%",
       ilustrativa: true,
-      alt: "Higienização interna de veículo na MOVE CAR"
+      alt: "Limpeza do volante e do painel com pano de microfibra"
     },
     {
       id: "polimento",
       nome: "Polimento",
       resumo: "Valorização do acabamento da pintura, com foco em brilho e uniformidade.",
       detalhe: "Tratamento voltado à melhoria da aparência da pintura, buscando reduzir marcas leves e realçar o brilho do veículo.",
-      foto: "assets/img/servico-polimento.svg",
+      foto: "assets/img/servico-polimento.webp",
+      posicao: "55% 50%",
       ilustrativa: true,
-      alt: "Polimento de pintura automotiva na MOVE CAR"
+      alt: "Polimento da pintura de um carro azul com politriz"
     },
     {
       id: "vitrificacao",
       nome: "Vitrificação",
       resumo: "Tratamento de proteção e valorização da pintura, com aspecto de brilho profundo.",
       detalhe: "Aplicação de uma camada protetora sobre a pintura, que realça o brilho e facilita a manutenção do acabamento no dia a dia.",
-      foto: "assets/img/servico-vitrificacao.svg",
+      foto: "assets/img/servico-vitrificacao.webp",
+      posicao: "50% 38%",
       ilustrativa: true,
-      alt: "Vitrificação de pintura automotiva na MOVE CAR"
+      alt: "Aplicação de proteção na pintura escura de um veículo"
     }
   ],
 

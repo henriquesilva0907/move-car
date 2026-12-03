@@ -3,8 +3,7 @@
 Esta pasta recebe as fotos oficiais da MOVE CAR. Enquanto um arquivo não existir,
 o site mostra um quadro neutro com a legenda "Foto em breve". Nenhuma imagem
 de terceiros é usada no lugar de trabalhos reais. As únicas imagens ilustrativas
-são as dos cards de serviço, criadas para o site e identificadas como
-"Imagem ilustrativa".
+são as dos cards de serviço, identificadas como "Imagem ilustrativa".
 
 ## Arquivos esperados
 
@@ -13,7 +12,7 @@ são as dos cards de serviço, criadas para o site e identificadas como
 | `hero-desktop.webp` | Primeira tela no computador (acima de 1024 px) | 16:9 |
 | `hero-mobile.webp` | Primeira tela em celular e tablet (até 1024 px) | 9:16 |
 | `sobre.jpg` | Seção Sobre (estabelecimento e equipe) | 3:4 ou 4:5 |
-| `servico-lavagem.svg`, `servico-higienizacao.svg`, `servico-polimento.svg`, `servico-vitrificacao.svg` | Cards de serviço (**ilustrações**; podem ser trocadas por fotos reais) | 16:10 |
+| `servico-lavagem.webp`, `servico-higienizacao.webp`, `servico-polimento.webp`, `servico-vitrificacao.webp` | Cards de serviço (fotos **ilustrativas**; troque por fotos da MOVE CAR quando houver) | 16:10 |
 | `comparativo-01-antes.jpg` / `comparativo-01-depois.jpg` | Galeria, antes e depois | 16:9, mesmo enquadramento |
 | `og-capa.jpg` | Pré-visualização em redes sociais | 1200 × 630 |
 
